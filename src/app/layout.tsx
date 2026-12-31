@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   // Keep the whole site out of search results until launch.
   // Remove this (and public/robots.txt) to go live.
   robots: { index: false, follow: true },
-  title: "Khayra | Digital Marketing Agency That Drives Real Business Growth",
+  title: "Khayra Tech | Digital Marketing & SaaS Channel Partner",
   description:
-    "Khayra helps businesses build a stronger digital presence with SEO, Google Ads, social media, performance marketing, web development and branding.",
+    "Khayra runs digital marketing for growing businesses, and sells, launches and supports software for SaaS companies.",
   openGraph: {
-    title: "Khayra | Digital Marketing Agency",
+    title: "Khayra Tech | Digital Marketing & SaaS Channel Partner",
     description:
-      "Strategy-first digital marketing: SEO, SEM, social, performance marketing, websites and branding.",
+      "More leads for your business. More customers for your software.",
     type: "website",
   },
 };

@@ -19,8 +19,20 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.25rem;
+}
+
+.grid > li {
+  grid-column: span 2;
+}
+
+.grid > li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.cta {
+  margin-top: 2rem;
 }
 
 .card {
@@ -76,8 +88,13 @@
 }
 
 @media (max-width: 1000px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+  .grid > li,
+  .grid > li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .grid > li:last-child {
+    grid-column: span 6;
   }
 }
 
@@ -94,7 +111,8 @@
     justify-self: start;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .grid > li,
+  .grid > li:nth-child(n + 4) {
+    grid-column: span 6;
   }
 }

@@ -7,10 +7,9 @@ export default function Process() {
     <section id="process" className={styles.section}>
       <div className={`container ${styles.grid}`}>
         <div>
-          <span className="eyebrow">Our Process</span>
+          <span className="eyebrow">How We Work</span>
           <h2 className={`section-title ${styles.title}`}>
-            A Smarter Approach
-            <br /> to Digital Growth
+            Four steps to digital growth
           </h2>
         </div>
 
@@ -21,9 +20,7 @@ export default function Process() {
                 <IconBadge src={step.icon} size={46} />
                 {i < processSteps.length - 1 && <span className={styles.connector} aria-hidden="true" />}
               </div>
-              <h3>
-                {String(i + 1).padStart(2, "0")}. {step.title}
-              </h3>
+              <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
           ))}

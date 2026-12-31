@@ -11,8 +11,8 @@ export default function Footer() {
         <div className={styles.brand}>
           <Logo height={40} />
           <p>
-            Strategy-first digital marketing that helps businesses attract, engage
-            and convert more customers.
+            Digital marketing for growing businesses, and a sales and onboarding
+            partner for SaaS companies.
           </p>
         </div>
 
@@ -31,15 +31,12 @@ export default function Footer() {
           <h3>Company</h3>
           <ul>
             {nav
-              .filter((n) => !n.children && n.href !== "/")
+              .filter((n) => !n.children)
               .map((n) => (
                 <li key={n.label}>
                   <Link href={n.href}>{n.label}</Link>
                 </li>
               ))}
-            <li>
-              <Link href="/contact">Contact</Link>
-            </li>
           </ul>
         </div>
       </div>

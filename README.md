@@ -10,7 +10,8 @@ npm run dev      # http://localhost:3000
 npm run build && npm start   # production
 ```
 
-Deploys to Vercel as-is (no environment variables needed).
+Deploys to Vercel. Set `LEADS_WEBHOOK_URL` there so the enquiry form can deliver
+leads (any webhook that accepts JSON). Until it is set, the form shows an error.
 
 ## Structure
 
@@ -23,13 +24,16 @@ src/
     icon.svg          Favicon (Khayra mark)
   components/
     Header            Sticky nav, Services dropdown, mobile menu
-    Hero              Headline, CTAs, stats, hero image
+    Hero              Headline, two CTAs, laptop illustration (HeroArt)
     TrustBar          "Trusted by" client row
-    Services          6 service cards
-    WhyUs             Image + 4 benefits
+    Paths             Marketing path / SaaS path cards
+    Services          5 digital marketing cards
+    SaasPartner       5 SaaS channel partner services
+    WhyUs             3 benefits
     Process           4-step process
     Industries        6 industry tiles
-    CtaBanner         Purple call-to-action banner
+    Faq               Homepage questions
+    Contact           Enquiry form (posts to app/api/enquiry)
     Footer
     ui.tsx            Logo, ArrowRight, IconBadge
   data/content.ts     ALL page copy (edit text here, not in components)
@@ -42,7 +46,6 @@ Fonts are self-hosted through `@fontsource-variable`: Plus Jakarta Sans for head
 
 ## Before going live
 
-- **Stats and client names are placeholders** from the design concept (`src/data/content.ts`). Replace them with verified figures and approved client logos. Client names currently render as text wordmarks; see the note in `TrustBar.tsx` for switching to logo files.
-- **Hero and about images** are low-resolution crops from the flattened mockup (530px and 470px wide). They look soft on retina screens. Swap in the original photos at about 1200px wide and rebuild the stat cards in code if needed.
+- **Client names are placeholders** from the design concept (`src/data/content.ts`). Replace them with approved client names or logos. Client names currently render as text wordmarks; see the note in `TrustBar.tsx` for switching to logo files.
 - **The logo** is an editable approximation from the pack, not an official brand file.
-- These links point to pages that don't exist yet: `/contact`, `/services/*`, `/work`, `/about` and `/blog`.
+- `/work` does not exist yet; the services page still links to it.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { services } from "@/data/content";
+import { marketingServices } from "@/data/content";
 import { ArrowRight, IconBadge } from "./ui";
 import styles from "./Services.module.css";
 
@@ -9,22 +9,21 @@ export default function Services() {
       <div className="container">
         <div className={styles.head}>
           <div>
-            <span className="eyebrow">Our Services</span>
+            <span className="eyebrow">Digital Marketing</span>
             <h2 className="section-title">
-              End-to-End Digital Marketing
-              <br /> Solutions
+              Marketing that brings in enquiries
             </h2>
           </div>
           <p className={styles.intro}>
-            Tailored strategies, creative execution, and data-driven campaigns to
-            help your business attract, engage, and convert more customers.
+            Pick one service or combine them. Each campaign is planned around the
+            customers you want to reach.
           </p>
         </div>
 
         <ul className={styles.grid}>
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/digital-marketing-services#${s.slug}`} className={styles.card}>
+          {marketingServices.map((s) => (
+            <li key={s.title}>
+              <Link href={s.href} className={styles.card}>
                 <IconBadge src={s.icon} size={46} />
                 <div className={styles.body}>
                   <h3>{s.title}</h3>
@@ -35,6 +34,10 @@ export default function Services() {
             </li>
           ))}
         </ul>
+
+        <Link href="/#contact" data-interest="Marketing" className={`btn btn-primary ${styles.cta}`}>
+          Get a Free Marketing Review <ArrowRight />
+        </Link>
       </div>
     </section>
   );

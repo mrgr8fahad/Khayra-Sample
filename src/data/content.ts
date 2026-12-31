@@ -1,17 +1,17 @@
 // All homepage copy lives here so it can be edited without touching layout.
-// NOTE: stats and client names come from the design concept and are
-// placeholders. Replace them with verified figures and approved client
-// logos before going live.
+// NOTE: client names come from the design concept and are placeholders.
+// Replace them with approved client names or logos before launch.
 
 export const site = {
   name: "Khayra",
-  ctaLabel: "Get a Free Consultation",
-  ctaHref: "/contact",
+  ctaLabel: "Book a Free Call",
+  ctaHref: "/#contact",
   copyrightYear: 2026,
 };
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
+// Full service list: header dropdown and footer.
 export const services = [
   {
     slug: "seo",
@@ -52,25 +52,18 @@ export const services = [
 ];
 
 export const nav: NavItem[] = [
-  { label: "Home", href: "/" },
   {
-    label: "Services",
+    label: "Marketing",
     href: "/digital-marketing-services",
     children: services.map((s) => ({
       label: s.title.replace(/ \(.*\)$/, ""),
       href: `/digital-marketing-services#${s.slug}`,
     })),
   },
+  { label: "SaaS Partnerships", href: "/#saas" },
+  { label: "How We Work", href: "/#process" },
   { label: "Industries", href: "/#industries" },
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
-];
-
-export const heroStats = [
-  { value: "100+", label: "Campaigns Executed" },
-  { value: "50+", label: "Happy Clients" },
-  { value: "3+", label: "Years of Experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const clients = [
@@ -83,24 +76,16 @@ export const clients = [
 
 export const benefits = [
   {
-    icon: "/icons/benefits/strategy-first.svg",
-    title: "Strategy-First Approach",
-    text: "Marketing plans built around your business goals.",
+    title: "One team, start to finish",
+    text: "Marketing, sales and setup sit together, from the first click to customer onboarding.",
   },
   {
-    icon: "/icons/benefits/data-driven.svg",
-    title: "Data-Driven Decisions",
-    text: "Insights and analytics that drive better results.",
+    title: "Clear reporting",
+    text: "You see what was spent, which leads came in and what they turned into.",
   },
   {
-    icon: "/icons/benefits/creative-thinking.svg",
-    title: "Creative Thinking",
-    text: "Fresh ideas and compelling content that stand out.",
-  },
-  {
-    icon: "/icons/benefits/transparent-communication.svg",
-    title: "Transparent Communication",
-    text: "Clear updates, honest insights, and measurable progress.",
+    title: "Both sides of the sale",
+    text: "We market services and sell software, so we know what buyers ask before they commit.",
   },
 ];
 
@@ -108,22 +93,22 @@ export const processSteps = [
   {
     icon: "/icons/process/discover.svg",
     title: "Discover",
-    text: "Understand your business, audience, and goals.",
+    text: "Understand your goals and market.",
   },
   {
     icon: "/icons/process/strategize.svg",
-    title: "Strategize",
-    text: "Build a customized marketing roadmap.",
+    title: "Plan",
+    text: "Agree on channels, budget and targets.",
   },
   {
     icon: "/icons/process/execute.svg",
-    title: "Execute",
-    text: "Run targeted campaigns and creative initiatives.",
+    title: "Launch",
+    text: "Start the campaigns or sales outreach.",
   },
   {
     icon: "/icons/process/optimize.svg",
-    title: "Optimize",
-    text: "Track performance and continuously improve.",
+    title: "Improve",
+    text: "Review results and scale what works.",
   },
 ];
 
@@ -135,3 +120,86 @@ export const industries = [
   { icon: "/icons/industries/real-estate.svg", label: "Real Estate" },
   { icon: "/icons/industries/professional-services.svg", label: "Professional Services" },
 ];
+
+// Homepage "Digital marketing" cards.
+export const marketingServices = [
+  {
+    icon: "/icons/services/performance.svg",
+    href: "/digital-marketing-services#performance-marketing",
+    title: "Performance Marketing",
+    text: "Paid campaigns on Google and Meta, managed around your cost per lead.",
+  },
+  {
+    icon: "/icons/services/seo.svg",
+    href: "/digital-marketing-services#seo",
+    title: "Search Engine Optimization (SEO)",
+    text: "Get found when customers search for what you sell.",
+  },
+  {
+    icon: "/icons/services/social-media.svg",
+    href: "/digital-marketing-services#social-media-marketing",
+    title: "Social Media Marketing",
+    text: "Content and campaigns that keep your brand visible.",
+  },
+  {
+    icon: "/icons/services/lead-generation.svg",
+    href: "/digital-marketing-services",
+    title: "Lead Generation",
+    text: "Funnels that turn interest into qualified enquiries.",
+  },
+  {
+    icon: "/icons/services/web-development.svg",
+    href: "/digital-marketing-services#website-development",
+    title: "Website & Landing Page Development",
+    text: "Fast, mobile-friendly pages built to convert.",
+  },
+];
+
+export const saasServices = [
+  {
+    icon: "/icons/saas/reselling.svg",
+    title: "SaaS Sales & Software Reselling",
+    text: "We take your product to market and close deals.",
+  },
+  {
+    icon: "/icons/saas/b2b-leads.svg",
+    title: "B2B Lead Generation",
+    text: "We find and qualify decision-makers.",
+  },
+  {
+    icon: "/icons/saas/partners.svg",
+    title: "SaaS Channel Partner Development",
+    text: "We recruit and support resellers for your product.",
+  },
+  {
+    icon: "/icons/saas/marketing.svg",
+    title: "SaaS Digital Marketing",
+    text: "We generate demos, trials and sign-ups.",
+  },
+  {
+    icon: "/icons/saas/onboarding.svg",
+    title: "Software Implementation & Customer Onboarding",
+    text: "We get new customers set up and using the product.",
+  },
+];
+
+export const homeFaqs = [
+  {
+    q: "How much does it cost?",
+    a: "It depends on the scope of work, the channels you choose, your goals and the competition. We can suggest a service mix that fits your requirements and budget.",
+  },
+  {
+    q: "How soon will I see results?",
+    a: "Paid campaigns can bring enquiries soon after launch. SEO builds more slowly, usually over several months.",
+  },
+  {
+    q: "Which industries do you work with?",
+    a: "Healthcare, education, e-commerce, technology and SaaS, real estate and professional services.",
+  },
+  {
+    q: "How does the SaaS partnership work?",
+    a: "We start by agreeing on the product, target market and commercial terms with you. We can then help with outreach, sales and customer onboarding.",
+  },
+];
+
+export const interests = ["Marketing", "SaaS Partnership", "Both"] as const;
