@@ -39,6 +39,7 @@
   padding: 0.5rem 0;
   font-size: 0.95rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--khayra-ink);
   transition: color 0.2s;
 }
@@ -108,13 +109,13 @@
   display: none;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .menu {
     gap: 1.4rem;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   /* A backdrop-filter would make the fixed menu size itself to the header. */
   .header {
     background: #fff;
@@ -221,7 +222,7 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .bar > a:first-child img {
     height: 42px;
     width: auto;
