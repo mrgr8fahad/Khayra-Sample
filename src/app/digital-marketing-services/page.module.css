@@ -589,6 +589,8 @@
 }
 
 .industry {
+  display: block;
+  height: 100%;
   padding: 1.4rem;
   background: #fff;
   border: 1px solid var(--khayra-border);

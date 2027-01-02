@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { industries, servicePageHref } from "@/data/content";
-import { servicePages } from "@/data/service-pages";
+import { servicePageHref } from "@/data/content";
+import { industries, industryHref } from "@/data/industries";
+import { allPages } from "@/data/service-pages";
 import { ArrowRight } from "./ui";
 import styles from "./Industries.module.css";
 
@@ -19,10 +20,10 @@ export default function Industries() {
         <div className={styles.grid}>
           <ul className={styles.tiles}>
             {industries.map((ind, i) => (
-              <li key={ind.label}>
+              <li key={ind.slug}>
                 <button type="button" className={styles.tile} aria-pressed={i === current} onClick={() => setCurrent(i)}>
                   <Image src={ind.icon} alt="" width={30} height={30} unoptimized />
-                  <span>{ind.label}</span>
+                  <span>{ind.name}</span>
                 </button>
               </li>
             ))}
@@ -30,19 +31,22 @@ export default function Industries() {
 
           <div className={styles.detail} aria-live="polite">
             {industries.map((ind, i) => (
-              <div key={ind.label} hidden={i !== current} className={styles.panel}>
-                <h3>{ind.label}</h3>
-                <p>{ind.text}</p>
+              <div key={ind.slug} hidden={i !== current} className={styles.panel}>
+                <h3>{ind.name}</h3>
+                <p>{ind.short}</p>
                 <h4>Good places to start</h4>
                 <ul>
                   {ind.start.map((slug) => (
                     <li key={slug}>
                       <Link href={servicePageHref(slug)}>
-                        {servicePages[slug].name} <ArrowRight />
+                        {allPages[slug].name} <ArrowRight />
                       </Link>
                     </li>
                   ))}
                 </ul>
+                <Link href={industryHref(ind.slug)} className={styles.more}>
+                  More on {ind.name} <ArrowRight />
+                </Link>
               </div>
             ))}
           </div>

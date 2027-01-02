@@ -1,0 +1,87 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 0.45rem 1.1rem;
+  border: 1.5px solid #cbbfe6;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--khayra-ink);
+  font: 500 0.95rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+
+.filters button:hover {
+  border-color: var(--khayra-purple);
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--khayra-purple);
+  background: var(--khayra-purple);
+  color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 1.1rem;
+}
+
+.grid li {
+  animation: in 0.3s ease-out;
+}
+
+.grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--khayra-border);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.grid a:hover {
+  transform: translateY(-4px);
+  border-color: var(--khayra-purple-light);
+  box-shadow: var(--shadow-lift);
+}
+
+.grid h3 {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+.grid p {
+  flex: 1;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.97rem;
+}
+
+.grid a > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--khayra-purple);
+}
+
+.grid a svg {
+  width: 16px;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

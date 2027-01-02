@@ -3,6 +3,8 @@ import { nav, saasServices, servicePageHref, services, site } from "@/data/conte
 import { Logo } from "./ui";
 import styles from "./Footer.module.css";
 
+const company = nav.filter((n) => ["About Us", "Industries", "Contact"].includes(n.label));
+
 // The mockup ends at the CTA banner; this is a minimal footer in the same style.
 export default function Footer() {
   return (
@@ -43,13 +45,11 @@ export default function Footer() {
         <div>
           <h3>Company</h3>
           <ul>
-            {nav
-              .filter((n) => !n.children)
-              .map((n) => (
-                <li key={n.label}>
-                  <Link href={n.href}>{n.label}</Link>
-                </li>
-              ))}
+            {company.map((n) => (
+              <li key={n.label}>
+                <Link href={n.href}>{n.label}</Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

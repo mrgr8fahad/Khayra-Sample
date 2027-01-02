@@ -1,4 +1,5 @@
-import type { AnySlug, ServiceSlug } from "./service-pages";
+import { industries, industryHref } from "./industries";
+import type { AnySlug } from "./service-pages";
 
 // All homepage copy lives here so it can be edited without touching layout.
 
@@ -107,7 +108,11 @@ export const nav: NavItem[] = [
     children: saasServices.map((s) => ({ label: s.title, href: servicePageHref(s.slug) })),
   },
   { label: "About Us", href: "/about" },
-  { label: "Industries", href: "/#industries" },
+  {
+    label: "Industries",
+    href: "/industries",
+    children: industries.map((i) => ({ label: i.name, href: industryHref(i.slug) })),
+  },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -124,15 +129,6 @@ export const benefits = [
     title: "Both sides of the sale",
     text: "We market services and sell software, so we know what buyers ask before they commit.",
   },
-];
-
-export const industries: { icon: string; label: string; text: string; start: ServiceSlug[] }[] = [
-  { icon: "/icons/industries/healthcare.svg", label: "Healthcare", text: "Patients look for a clinic nearby, check reviews and timings, then call. Being easy to find and easy to trust matters most.", start: ["seo", "website-development"] },
-  { icon: "/icons/industries/education.svg", label: "Education", text: "Parents and students compare courses, fees and results, mostly around admission season. Timing matters as much as budget.", start: ["sem", "social-media-marketing"] },
-  { icon: "/icons/industries/ecommerce.svg", label: "E-Commerce", text: "Shoppers decide on photos, price and delivery. Small gains at checkout can matter more than extra visitors.", start: ["performance-marketing", "social-media-marketing"] },
-  { icon: "/icons/industries/technology.svg", label: "Technology & SaaS", text: "Buyers research quietly and involve several people. Clear pages and useful answers get you on the shortlist.", start: ["seo", "performance-marketing"] },
-  { icon: "/icons/industries/real-estate.svg", label: "Real Estate", text: "Buyers enquire about many projects at once. Fast follow-up and honest project pages separate serious leads from the rest.", start: ["performance-marketing", "website-development"] },
-  { icon: "/icons/industries/professional-services.svg", label: "Professional Services", text: "Clients choose people they believe know the subject. Show your expertise before you ask for the call.", start: ["seo", "branding"] },
 ];
 
 // Homepage "Digital marketing" cards.
@@ -180,7 +176,7 @@ export const homeFaqs = [
   },
   {
     q: "Which industries do you work with?",
-    a: "Healthcare, education, e-commerce, technology and SaaS, real estate and professional services.",
+    a: "Healthcare, education, real estate, e-commerce and retail, manufacturing, textiles, technology and SaaS, professional services, hospitality, and home building and interiors.",
   },
   {
     q: "How do your SaaS partner services work?",

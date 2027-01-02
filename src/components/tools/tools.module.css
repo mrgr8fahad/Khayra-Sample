@@ -922,6 +922,48 @@
   background: var(--khayra-purple);
 }
 
+/* ---------- Industry tools ---------- */
+.thoughts {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.thoughts li {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.75rem 1.1rem;
+  border-radius: 18px 18px 18px 4px;
+  background: #fff;
+  font-weight: 500;
+  animation: pop 0.35s ease-out backwards;
+}
+
+.thoughts li:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.thoughts li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.gapList {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.gapList li {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.gapList strong {
+  display: block;
+}
+
 /* ---------- Checklists ---------- */
 .tasks {
   display: grid;

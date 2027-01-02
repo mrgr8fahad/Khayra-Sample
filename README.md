@@ -38,6 +38,7 @@ src/
     ui.tsx            Logo, ArrowRight, IconBadge
   data/content.ts     Homepage copy (edit text here, not in components)
   data/saas-pages.ts  Copy for /saas-partner-services and its five pages
+  data/industries.ts  Copy for /industries and its ten pages (tools: industry-tools.ts)
   data/about.ts       Copy for /about
   data/service-pages.ts  Copy for the six pages at /digital-marketing-services/<slug>
 public/

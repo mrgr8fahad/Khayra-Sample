@@ -325,15 +325,6 @@ export const industries = {
   title: "Industry-Focused Digital Marketing Solutions",
   intro:
     "Every industry has different audiences, purchasing behaviours, competition, and business objectives. A marketing strategy that works for an e-commerce company may not be suitable for a healthcare organization or a SaaS business. That's why we consider industry-specific requirements when developing digital marketing strategies.",
-  items: [
-    { icon: `${I}/industries/healthcare.svg`, title: "Healthcare and Medical", text: "Help healthcare businesses improve online visibility, communicate their services, and reach relevant audiences through search, content, and digital advertising." },
-    { icon: `${I}/industries/education.svg`, title: "Education and E-Learning", text: "Support educational institutions, training providers, and online learning businesses with student acquisition, course promotion, and lead generation campaigns." },
-    { icon: `${I}/industries/ecommerce.svg`, title: "E-commerce and Retail", text: "Improve product discovery, attract potential buyers, support online sales, and develop customer retention strategies." },
-    { icon: `${I}/industries/technology-saas.svg`, title: "Technology and SaaS", text: "Help technology companies communicate complex products, reach decision-makers, generate qualified B2B leads, and strengthen their digital positioning." },
-    { icon: `${I}/industries/real-estate.svg`, title: "Real Estate", text: "Improve property visibility, attract potential buyers, and generate enquiries through targeted digital marketing campaigns." },
-    { icon: `${I}/industries/professional-services.svg`, title: "Professional Services", text: "Help consultants, agencies, financial service providers, and other professional businesses establish credibility and attract relevant prospects." },
-    { icon: `${I}/industries/hospitality-food.svg`, title: "Hospitality and Food", text: "Support restaurants, hotels, and hospitality businesses with local visibility, social media marketing, and customer acquisition campaigns." },
-  ],
 };
 
 export const whyUs = {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { servicePageHref, site } from "@/data/content";
+import { industries, industryHref } from "@/data/industries";
 import { servicePages } from "@/data/service-pages";
 import { siteUrl } from "@/lib/site-url";
 import {
@@ -10,7 +11,7 @@ import {
   faqs,
   finalCta,
   hero,
-  industries,
+  industries as industriesIntro,
   integrated,
   intro,
   pageMeta,
@@ -368,16 +369,18 @@ export default function DigitalMarketingServicesPage() {
           <div className={styles.headRow}>
             <div>
               <span className="eyebrow">Industries We Serve</span>
-              <h2 className="section-title">{industries.title}</h2>
+              <h2 className="section-title">{industriesIntro.title}</h2>
             </div>
-            <p className={styles.headIntro}>{industries.intro}</p>
+            <p className={styles.headIntro}>{industriesIntro.intro}</p>
           </div>
           <ul className={styles.industryGrid}>
-            {industries.items.map((ind) => (
-              <li key={ind.title} className={styles.industry}>
-                <Image src={ind.icon} alt="" width={34} height={34} unoptimized />
-                <h3>{ind.title}</h3>
-                <p>{ind.text}</p>
+            {industries.map((ind) => (
+              <li key={ind.slug}>
+                <Link href={industryHref(ind.slug)} className={styles.industry}>
+                  <Image src={ind.icon} alt="" width={34} height={34} unoptimized />
+                  <h3>{ind.name}</h3>
+                  <p>{ind.short}</p>
+                </Link>
               </li>
             ))}
           </ul>
