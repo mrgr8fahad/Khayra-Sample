@@ -107,12 +107,12 @@ export const nav: NavItem[] = [
     href: "/saas-partner-services",
     children: saasServices.map((s) => ({ label: s.title, href: servicePageHref(s.slug) })),
   },
-  { label: "About Us", href: "/about" },
   {
     label: "Industries",
     href: "/industries",
     children: industries.map((i) => ({ label: i.name, href: industryHref(i.slug) })),
   },
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/#contact" },
 ];
 
