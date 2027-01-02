@@ -338,7 +338,7 @@
   font-size: 2.6rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--khayra-border);
+  color: var(--khayra-purple-mid);
 }
 
 .detailTitle {
@@ -560,7 +560,7 @@
   font-size: 1.9rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--khayra-purple-light);
+  color: var(--khayra-purple-mid);
 }
 
 .step h3 {

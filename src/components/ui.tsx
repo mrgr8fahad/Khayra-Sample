@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import logo1x from "@/assets/khayra-technologies-logo-1x.webp";
+import logo2x from "@/assets/khayra-technologies-logo-2x.webp";
 
 export function ArrowRight({ className }: { className?: string }) {
   return (
@@ -18,18 +20,20 @@ export function ArrowRight({ className }: { className?: string }) {
   );
 }
 
-// Khayra Technologies wordmark (PNG, 1018x281, transparent background).
+// Khayra Technologies wordmark, sized from public/logo/khayra-technologies-logo.png.
+// Ready-made files in both densities: smaller than next/image output and cached long-term.
 const LOGO_RATIO = 1018 / 281;
 
 export function Logo({ height = 48 }: { height?: number }) {
   return (
     <Link href="/" aria-label="Khayra Technologies home" style={{ display: "inline-flex" }}>
-      <Image
-        src="/logo/khayra-technologies-logo.png"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={logo1x.src}
+        srcSet={`${logo1x.src} 1x, ${logo2x.src} 2x`}
         alt="Khayra Technologies"
         width={Math.round(height * LOGO_RATIO)}
         height={height}
-        priority
       />
     </Link>
   );

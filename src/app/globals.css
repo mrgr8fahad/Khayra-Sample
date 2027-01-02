@@ -3,6 +3,7 @@
   --khayra-purple: #6528d8;
   --khayra-purple-dark: #4e1db8;
   --khayra-purple-light: #b58aff;
+  --khayra-purple-mid: #9b6ff0; /* lightest purple that is readable as large text */
   --khayra-ink: #11142d;
   --khayra-body: #292b45;
   --khayra-muted: #6e6d82;
@@ -239,9 +240,9 @@ ul {
   }
 }
 
+/* Movement only: fading the text would drop it below readable contrast. */
 @keyframes rise {
   from {
-    opacity: 0.15;
     translate: 0 36px;
   }
 }
