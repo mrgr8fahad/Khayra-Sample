@@ -3,7 +3,7 @@
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useEffect, useRef, useState } from "react";
 import { interests } from "@/data/content";
-import { NOTE_EVENT, takeEnquiryNote } from "@/lib/enquiry-note";
+import { ENQUIRY_EVENT, takeEnquiry } from "@/lib/enquiry-note";
 import styles from "./Contact.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -28,16 +28,18 @@ export default function Contact() {
   useEffect(() => {
     const apply = () => {
       const field = message.current;
-      const note = takeEnquiryNote();
-      if (!field || !note) return;
+      const enquiry = takeEnquiry();
+      if (!field || !enquiry) return;
+      if (interests.includes(enquiry.interest)) setInterest(enquiry.interest);
+      const { note } = enquiry;
+      if (!note) return;
       const own = field.value.replace(lastNote.current, "").trim();
       field.value = own ? `${own}\n\n${note}` : note;
       lastNote.current = note;
-      setInterest(interests[0]);
     };
     apply();
-    window.addEventListener(NOTE_EVENT, apply);
-    return () => window.removeEventListener(NOTE_EVENT, apply);
+    window.addEventListener(ENQUIRY_EVENT, apply);
+    return () => window.removeEventListener(ENQUIRY_EVENT, apply);
   }, []);
 
   async function onSubmit(e: React.SyntheticEvent<HTMLFormElement>) {

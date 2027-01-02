@@ -1,22 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
-import { NoteLink } from "./controls";
+import { useState } from "react";
+import { NoteLink, Slider, inr, num } from "./controls";
 import styles from "./tools.module.css";
-
-const num = (v: number, digits = 0) => v.toLocaleString("en-IN", { maximumFractionDigits: digits });
-const inr = (v: number) => `₹${num(v)}`;
-
-function Slider({ label, value, show, min, max, step, onChange }: { label: string; value: number; show: string; min: number; max: number; step: number; onChange: (v: number) => void }) {
-  const id = useId();
-  return (
-    <div className={styles.slider}>
-      <label htmlFor={id}>{label}</label>
-      <output htmlFor={id}>{show}</output>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={show} style={{ "--fill": `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
-    </div>
-  );
-}
 
 export default function AdCalculator() {
   const [budget, setBudget] = useState(50000);

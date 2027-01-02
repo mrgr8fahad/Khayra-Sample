@@ -3,7 +3,7 @@ import styles from "./WhyUs.module.css";
 
 export default function WhyUs() {
   return (
-    <section id="about" className={styles.section}>
+    <section id="why" className={styles.section}>
       <div className="container">
         <h2 className="section-title">Why businesses choose Khayra</h2>
         <ul className={styles.list}>

@@ -6,7 +6,6 @@ import { servicePages } from "@/data/service-pages";
 import { siteUrl } from "@/lib/site-url";
 import {
   areaServed,
-  caseStudies,
   engagement,
   faqs,
   finalCta,
@@ -16,11 +15,11 @@ import {
   intro,
   pageMeta,
   process,
-  rating,
   services,
   stages,
   whyUs,
 } from "@/data/digital-marketing-services";
+import HeroArt from "@/components/HeroArt";
 import { ArrowRight, IconBadge } from "@/components/ui";
 import ServiceFinder from "@/components/tools/ServiceFinder";
 import ServiceGrid from "./ServiceGrid";
@@ -44,7 +43,7 @@ const pageUrl = `${siteUrl}${pageMeta.path}`;
 const detailHref = (id: string) => (id in servicePages ? servicePageHref(id) : site.ctaHref);
 const orgId = `${siteUrl}/#organization`;
 
-// One JSON-LD graph: Organization, Service (with aggregateRating) and FAQPage.
+// One JSON-LD graph: Organization, Service and FAQPage.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -75,13 +74,6 @@ const structuredData = {
         "@type": "City",
         name: areaServed.city,
         containedInPlace: { "@type": "State", name: areaServed.region },
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: rating.value,
-        reviewCount: rating.count,
-        bestRating: rating.best,
-        worstRating: 1,
       },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -170,22 +162,9 @@ export default function DigitalMarketingServicesPage() {
                 </li>
               ))}
             </ul>
-            <p className={styles.rating}>
-              <span className={styles.stars} style={{ "--rating": rating.value } as React.CSSProperties} aria-hidden="true" />
-              <span>
-                <strong>{rating.value}</strong>/{rating.best} rating from {rating.count} client reviews
-              </span>
-            </p>
           </div>
           <div className={styles.heroVisual}>
-            <Image
-              src="/images/dm-hero.png"
-              alt="Digital marketing services in Coimbatore"
-              width={512}
-              height={355}
-              priority
-              sizes="(max-width: 960px) 100vw, 560px"
-            />
+            <HeroArt />
           </div>
         </div>
       </section>
@@ -425,43 +404,12 @@ export default function DigitalMarketingServicesPage() {
         </div>
       </section>
 
-      {/* 9. Case studies (no sample metrics until verified results exist) */}
-      <section className={`${styles.section} ${styles.tinted}`}>
-        <div className={`container ${styles.caseGrid}`}>
-          <div>
-            <span className="eyebrow">{caseStudies.eyebrow}</span>
-            <h2 className="section-title">{caseStudies.title}</h2>
-            <p className={styles.caseIntro}>{caseStudies.intro}</p>
-            <Link href="/work" className={styles.textLink}>
-              {caseStudies.cta} <ArrowRight />
-            </Link>
-          </div>
-          <div className={styles.caseCard}>
-            <span className={styles.casePill}>Case studies</span>
-            <h3>Every case study covers</h3>
-            <ul className={styles.caseCovers}>
-              {caseStudies.covers.map((c) => (
-                <li key={c}>
-                  <span className={styles.checkLight} aria-hidden="true" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <ul className={styles.caseTags} aria-label="Case study categories">
-              {caseStudies.categories.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* 10. Engagement models */}
       <section className={styles.section}>
         <div className="container">
           <div className={styles.headRow}>
             <div>
-              <span className="eyebrow">How We Work Together</span>
+              <span className="eyebrow">Ways to Engage</span>
               <h2 className="section-title">{engagement.title}</h2>
             </div>
             <p className={styles.headIntro}>{engagement.intro}</p>

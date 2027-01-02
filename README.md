@@ -25,12 +25,11 @@ src/
   components/
     Header            Sticky nav, Services dropdown, mobile menu
     Hero              Headline, two CTAs, laptop illustration (HeroArt)
-    TrustBar          "Trusted by" client row
     Paths             Marketing path / SaaS path cards
     Services          5 digital marketing cards
     SaasPartner       5 SaaS channel partner services
     WhyUs             3 benefits
-    Process           4-step process
+    About               About section; the full page is app/about
     tools/              Interactive tools: service finder, plus one per service page
     Industries        6 industry tiles
     Faq               Homepage questions
@@ -38,6 +37,8 @@ src/
     Footer
     ui.tsx            Logo, ArrowRight, IconBadge
   data/content.ts     Homepage copy (edit text here, not in components)
+  data/saas-pages.ts  Copy for /saas-partner-services and its five pages
+  data/about.ts       Copy for /about
   data/service-pages.ts  Copy for the six pages at /digital-marketing-services/<slug>
 public/
   icons/ logo/ images/   From the asset pack
@@ -48,6 +49,4 @@ Fonts are self-hosted through `@fontsource-variable`: Plus Jakarta Sans for head
 
 ## Before going live
 
-- **Client names are placeholders** from the design concept (`src/data/content.ts`). Replace them with approved client names or logos. Client names currently render as text wordmarks; see the note in `TrustBar.tsx` for switching to logo files.
 - **The logo** is an editable approximation from the pack, not an official brand file.
-- `/work` does not exist yet; the services page still links to it.

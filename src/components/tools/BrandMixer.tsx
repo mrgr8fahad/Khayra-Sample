@@ -35,7 +35,7 @@ function Logo({ mark, initial, fill, ink, font }: { mark: Mark; initial: string;
 }
 
 export default function BrandMixer() {
-  const [name, setName] = useState("Nila Foods");
+  const [name, setName] = useState("Your Brand");
   const [colour, setColour] = useState<string>(colours[1][0]);
   const [letter, setLetter] = useState<Letter>("modern");
   const [mark, setMark] = useState<Mark>("leaf");

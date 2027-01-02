@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, servicePageHref, services, site } from "@/data/content";
+import { nav, saasServices, servicePageHref, services, site } from "@/data/content";
 import { Logo } from "./ui";
 import styles from "./Footer.module.css";
 
@@ -12,16 +12,29 @@ export default function Footer() {
           <Logo height={40} />
           <p>
             Digital marketing for growing businesses, and a sales and onboarding
-            partner for SaaS companies.
+            partner for SaaS companies. Based in Coimbatore, Tamil Nadu.
           </p>
         </div>
 
         <div>
-          <h3>Services</h3>
+          <h3>Marketing Services</h3>
           <ul>
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={servicePageHref(s.slug)}>{s.title.replace(/ \(.*\)$/, "")}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3>
+            <Link href="/saas-partner-services">SaaS Partner Services</Link>
+          </h3>
+          <ul>
+            {saasServices.map((s) => (
+              <li key={s.slug}>
+                <Link href={servicePageHref(s.slug)}>{s.title}</Link>
               </li>
             ))}
           </ul>

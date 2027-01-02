@@ -5,17 +5,9 @@ const I = "/icons/dm";
 
 export const pageMeta = {
   path: "/digital-marketing-services",
-  title: "Best Digital Marketing Services | Khayra Tech",
+  title: "Digital Marketing Company in Coimbatore | Khayra Tech",
   description:
-    "Grow with Khayra: SEO, Google Ads, social media, performance marketing, web development, content, branding and email marketing.",
-};
-
-// Shown on the page and in the Service schema's aggregateRating. Google requires
-// these to match real reviews customers can see, so keep them in sync.
-export const rating = {
-  value: 4.5,
-  count: 50,
-  best: 5,
+    "Khayra is a digital marketing company in Coimbatore offering SEO, Google Ads, social media, performance marketing, websites, content and branding.",
 };
 
 export const areaServed = {
@@ -26,10 +18,10 @@ export const areaServed = {
 
 export const hero = {
   eyebrow: "Digital Marketing Services",
-  titleLead: "Digital Marketing Services That Turn Your Business Goals",
+  titleLead: "Digital Marketing Services in Coimbatore That Turn Goals",
   titleAccent: "Into Growth",
   hook: "Your customers are online. Your competitors are online. Is your business reaching the right audience?",
-  lead: "At Khayra, we provide strategic digital marketing services that help businesses improve their online visibility, attract potential customers, generate qualified leads, and build lasting relationships with their audiences.",
+  lead: "Khayra is a digital marketing company in Coimbatore. Our services help businesses improve their online visibility, attract potential customers, generate qualified leads, and build lasting relationships with their audiences.",
   highlights: [
     { icon: `${I}/benefits/strategy.svg`, label: "Digital Strategy" },
     { icon: `${I}/services/branding-design.svg`, label: "Creative Execution" },
@@ -388,32 +380,6 @@ export const stages = {
   ],
 };
 
-// Case studies: per the content brief, only verified client projects and real
-// figures may be published. Until those exist, the page shows what each case
-// study will cover instead of sample metrics.
-export const caseStudies = {
-  eyebrow: "Success Stories",
-  title: "Digital Marketing in Action",
-  intro:
-    "The effectiveness of digital marketing is best understood through real-world examples. Our case studies show how business challenges are addressed through research, strategy, execution, and optimization.",
-  covers: [
-    "Client industry and business context",
-    "Initial marketing challenge",
-    "Strategy and marketing channels used",
-    "Campaign execution",
-    "Measurable results",
-    "Key learning and outcomes",
-  ],
-  categories: [
-    "Organic search growth",
-    "Google Ads lead generation",
-    "Social media engagement",
-    "E-commerce performance",
-    "Website conversion optimization",
-  ],
-  cta: "Explore Our Work",
-};
-
 export const engagement = {
   title: "Flexible Digital Marketing Services for Your Business",
   intro:
@@ -468,7 +434,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How do I choose the right digital marketing agency?",
-    a: "Look for an agency that understands your industry, explains its strategy, communicates transparently, uses appropriate measurement systems, and can demonstrate relevant experience through genuine work and case studies.",
+    a: "Look for an agency that understands your industry, explains its strategy, communicates transparently, and uses appropriate measurement systems. Ask what it would do first for your business, and why.",
   },
   {
     q: "Can I hire Khayra for only one digital marketing service?",

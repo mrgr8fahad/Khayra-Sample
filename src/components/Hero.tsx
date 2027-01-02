@@ -8,7 +8,7 @@ export default function Hero() {
     <section className={styles.hero}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
-          <span className="eyebrow">Digital Marketing and SaaS Partner</span>
+          <span className="eyebrow">Digital Marketing and SaaS Partner Services</span>
           <h1 className={styles.title}>
             More leads for your business.{" "}
             <span className="accent">More customers for your software.</span>
@@ -22,8 +22,8 @@ export default function Hero() {
             <Link href="/#contact" data-interest="Marketing" className="btn btn-primary">
               Get a Free Marketing Review <ArrowRight />
             </Link>
-            <Link href="/#contact" data-interest="SaaS Partnership" className="btn btn-outline">
-              Become a SaaS Partner
+            <Link href="/#contact" data-interest="SaaS Partner Services" className="btn btn-outline">
+              Get SaaS Partner Services
             </Link>
           </div>
         </div>

@@ -23,8 +23,8 @@ export default function Paths() {
               For SaaS founders and software vendors who need a partner to sell,
               launch and onboard.
             </p>
-            <Link href="/#saas" className="btn btn-light">
-              See Partner Services
+            <Link href="/saas-partner-services" className="btn btn-light">
+              See SaaS Partner Services
             </Link>
           </div>
         </div>

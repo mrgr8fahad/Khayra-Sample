@@ -1,4 +1,4 @@
-import type { ServiceSlug } from "@/data/service-pages";
+import type { AnySlug } from "@/data/service-pages";
 import styles from "./ServicePage.module.css";
 
 // Hero illustrations for the service pages. Plain SVG shapes with a few words,
@@ -28,7 +28,104 @@ const SearchBar = ({ text }: { text: string }) => (
   </g>
 );
 
-const art: Record<ServiceSlug, React.ReactNode> = {
+const Label = ({ x, y, children, fill = INK, size = 21 }: { x: number; y: number; children: string; fill?: string; size?: number }) => (
+  <text x={x} y={y} fontSize={size} fontWeight="700" fill={fill} textAnchor="middle">{children}</text>
+);
+const Tick = ({ x, y, r = 16, on = true }: { x: number; y: number; r?: number; on?: boolean }) => (
+  <g>
+    <circle cx={x} cy={y} r={r} fill={on ? P : LILAC} stroke={on ? P : MID} strokeWidth="2" />
+    {on && <path d={`m${x - r * 0.45} ${y} ${r * 0.32} ${r * 0.34} ${r * 0.6}-${r * 0.66}`} fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />}
+  </g>
+);
+type ArtSlug = AnySlug | "about";
+
+const art: Record<ArtSlug, React.ReactNode> = {
+  "saas-partner-services": (
+    <>
+      <path d="M110 320C150 200 210 330 280 215S400 150 450 96" fill="none" stroke="#fff" strokeWidth="6" strokeDasharray="2 15" strokeLinecap="round" />
+      <Card x={36} y={286} w={164} h={92} />
+      <Label x={118} y={326}>Find</Label>
+      <Bar x={68} y={344} w={100} fill="#cbb6f2" />
+      <Card x={198} y={166} w={164} h={92} />
+      <Label x={280} y={206}>Sell</Label>
+      <Bar x={230} y={224} w={100} fill="#cbb6f2" />
+      <rect x="360" y="46" width="164" height="92" rx="18" fill={DEEP} className={styles.artCard} />
+      <Label x={442} y={86} fill="#fff">Onboard</Label>
+      <Bar x={392} y={104} w={100} fill={MID} />
+      <g><circle cx="442" cy="250" r="44" fill="#fff" className={styles.artCard} /><Tick x={442} y={250} r={26} /></g>
+    </>
+  ),
+  "saas-sales-reselling": (
+    <>
+      <Card x={30} y={130} w={150} h={170} />
+      <rect x="58" y="156" width="94" height="68" rx="10" fill={MID} />
+      <path d="M58 172h94" stroke={DEEP} strokeWidth="6" />
+      <Label x={105} y={268} size={19}>Your app</Label>
+      <path d="M186 215h28m-11-11 11 11-11 11M350 215h28m-11-11 11 11-11 11" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="222" y="110" width="122" height="210" rx="22" fill={DEEP} className={styles.artCard} />
+      <circle cx="283" cy="176" r="24" fill="#fff" /><path d="M243 244c0-50 80-50 80 0z" fill="#fff" />
+      <Label x={283} y={286} fill="#fff" size={20}>Khayra</Label>
+      {[70, 180, 290].map((y, i) => (
+        <g key={y}><Card x={386} y={y} w={144} h={82} r={16} /><circle cx="416" cy={y + 41} r="16" fill={[P, MID, DEEP][i]} /><Bar x={444} y={y + 28} w={66} fill="#cbb6f2" /><Bar x={444} y={y + 46} w={46} h={8} /></g>
+      ))}
+    </>
+  ),
+  "b2b-lead-generation": (
+    <>
+      <g opacity=".5"><Card x={150} y={40} w={330} h={120} /></g>
+      <g opacity=".75"><Card x={115} y={76} w={370} h={140} /></g>
+      <Card x={72} y={116} w={416} h={260} r={24} />
+      <circle cx="134" cy="178" r="34" fill={MID} /><circle cx="134" cy="169" r="12" fill="#fff" /><path d="M113 199c0-26 42-26 42 0z" fill="#fff" />
+      <text x="188" y="174" fontSize="23" fontWeight="700" fill={INK}>Operations head</text>
+      <Bar x={188} y={190} w={170} />
+      {["Has the problem", "Right size", "Can decide"].map((l, i) => (
+        <g key={l}><Tick x={118} y={250 + i * 42} r={14} /><text x="148" y={257 + i * 42} fontSize="20" fill={INK}>{l}</text></g>
+      ))}
+      <g><rect x="352" y="300" width="164" height="54" rx="27" fill={P} className={styles.artCard} /><Label x={434} y={334} fill="#fff" size={20}>Qualified</Label></g>
+    </>
+  ),
+  "channel-partner-development": (
+    <>
+      <g stroke="#fff" strokeWidth="5" strokeDasharray="2 13" strokeLinecap="round"><path d="M280 215 112 100M280 215 448 100M280 215 96 320M280 215 464 320M280 215V372" /></g>
+      {[[112, 96, "Dealers"], [448, 96, "Agencies"], [102, 322, "Advisers"], [458, 322, "Resellers"]].map(([x, y, l]) => (
+        <g key={l as string}><Card x={(x as number) - 70} y={(y as number) - 32} w={140} h={64} r={32} /><Label x={x as number} y={(y as number) + 7} size={20}>{l as string}</Label></g>
+      ))}
+      <circle cx="280" cy="210" r="76" fill={DEEP} className={styles.artCard} />
+      <Label x={280} y={204} fill="#fff" size={22}>Your</Label><Label x={280} y={232} fill="#fff" size={22}>software</Label>
+      <circle cx="280" cy="372" r="24" fill="#fff" className={styles.artCard} /><path d="M270 372h20M280 362v20" stroke={P} strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  "saas-digital-marketing": (
+    <>
+      <Card x={36} y={48} w={404} h={270} />
+      <path d="M36 82V66a18 18 0 0 1 18-18h368a18 18 0 0 1 18 18v16z" fill={DEEP} />
+      <text x="62" y="134" fontSize="25" fontWeight="800" fill={INK}>What it fixes,</text><text x="62" y="164" fontSize="25" fontWeight="800" fill={INK}>in one line</text>
+      <Bar x={62} y={184} w={180} />
+      <rect x="62" y="214" width="170" height="46" rx="23" fill={P} /><Label x={147} y={244} fill="#fff" size={19}>Start free trial</Label>
+      <rect x="276" y="106" width="140" height="154" rx="14" fill={LILAC} /><path d="M292 236c30-6 34-56 58-60s26-30 50-50" fill="none" stroke={P} strokeWidth="6" strokeLinecap="round" />
+      <g><Card x={300} y={286} w={224} h={98} /><Tick x={340} y={335} r={20} /><text x="374" y="330" fontSize="20" fontWeight="700" fill={INK}>Active user</text><Bar x={374} y={344} w={110} /></g>
+    </>
+  ),
+  "implementation-onboarding": (
+    <>
+      <Card x={84} y={40} w={392} h={350} r={24} />
+      <text x="118" y="90" fontSize="23" fontWeight="700" fill={INK}>Onboarding</text>
+      <Bar x={118} y={108} w={324} h={14} fill={LILAC} /><Bar x={118} y={108} w={243} h={14} fill={P} />
+      {["Account ready", "Data imported", "Team trained", "First-week check-in"].map((l, i) => (
+        <g key={l}><rect x="110" y={144 + i * 58} width="340" height="48" rx="12" fill={i < 3 ? LILAC : "#fff"} stroke={i < 3 ? LILAC : MID} strokeWidth="2" /><Tick x={138} y={168 + i * 58} r={14} on={i < 3} /><text x="168" y={175 + i * 58} fontSize="20" fill={INK}>{l}</text></g>
+      ))}
+    </>
+  ),
+  about: (
+    <>
+      <path d="M190 130C250 130 240 210 280 210M190 300C250 300 240 220 280 220M330 215h70" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+      <Card x={34} y={88} w={176} h={88} /><Label x={122} y={139} size={20}>Businesses</Label>
+      <Card x={34} y={256} w={176} h={88} /><Label x={122} y={307} size={20}>SaaS firms</Label>
+      <circle cx="298" cy="215" r="62" fill="#fff" className={styles.artCard} />
+      <g transform="translate(266 180) scale(1.7)"><path fill="#8f5cf0" d="M0 17l7-5v30H0z" /><path fill={P} d="M9 8l8-6v40H9z" /><path fill="#a985f5" d="M19 19L31 5h7L24 22z" /><path fill={DEEP} d="M19 21h6l13 21h-9L19 26z" /></g>
+      <rect x="388" y="161" width="140" height="108" rx="20" fill={DEEP} className={styles.artCard} /><Label x={458} y={208} fill="#fff" size={20}>More</Label><Label x={458} y={236} fill="#fff" size={20}>customers</Label>
+    </>
+  ),
   seo: (
     <>
       <SearchBar text="your service near me" />
@@ -146,7 +243,7 @@ const art: Record<ServiceSlug, React.ReactNode> = {
   ),
 };
 
-export default function ServiceArt({ slug, label }: { slug: ServiceSlug; label: string }) {
+export default function ServiceArt({ slug, label }: { slug: ArtSlug; label: string }) {
   const id = `art-${slug}`;
   return (
     <svg viewBox="0 0 560 430" role="img" aria-label={label} className={styles.art}>

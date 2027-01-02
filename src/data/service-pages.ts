@@ -1,3 +1,5 @@
+import { saasPages } from "./saas-pages";
+
 // Copy for the individual service pages at /digital-marketing-services/<slug>.
 // Edit text here; layout lives in src/app/digital-marketing-services/ServicePage.tsx.
 
@@ -9,11 +11,21 @@ export type ServiceSlug =
   | "website-development"
   | "branding";
 
+export type SaasSlug =
+  | "saas-partner-services"
+  | "saas-sales-reselling"
+  | "b2b-lead-generation"
+  | "channel-partner-development"
+  | "saas-digital-marketing"
+  | "implementation-onboarding";
+
+export type AnySlug = ServiceSlug | SaasSlug;
+
 /** Shown on each page and in its schema. Change it only when the copy really changes. */
 export const servicePagesUpdated = { iso: "2027-01-02", label: "2 January 2027" };
 
 export type ServicePageContent = {
-  slug: ServiceSlug;
+  slug: AnySlug;
   /** Short name for the breadcrumb, related links and schema. */
   name: string;
   icon: string;
@@ -32,7 +44,7 @@ export type ServicePageContent = {
   compare: { title: string; intro: string; head: string[]; rows: string[][] };
   local: { title: string; intro: string; items: { title: string; text: string }[] };
   faqs: { q: string; a: string }[];
-  related: { slug: ServiceSlug; why: string }[];
+  related: { slug: AnySlug; why: string }[];
   cta: { title: string; text: string; button: string };
 };
 
@@ -574,7 +586,7 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
     },
     faqs: [
       { q: "What is the difference between web design and web development?", a: "Web design decides how the site looks, reads and flows. Web development builds it and makes it work. Most projects need both, and we handle them together." },
-      { q: "How do I choose a web design company in Coimbatore?", a: "Look at live sites they have built and open them on your phone. Ask who owns the domain, hosting and code, how you will edit the site, and what support costs after launch." },
+      { q: "How do I choose a web design company in Coimbatore?", a: "Open their own website on your phone first. Ask who owns the domain, hosting and code, how you will edit the site, and what support costs after launch." },
       { q: "How much does a website cost in Coimbatore?", a: "It depends on the number of pages, the features you need and whether content is ready. An online store takes more work than a single landing page. You get a quote after we agree on the scope." },
       { q: "How long does it take to build a website?", a: "A landing page is much quicker than a full website or store. Content and approvals often decide the pace, so we agree on a schedule for both at the start." },
       { q: "Can I update the website myself?", a: "Yes, if we build it on a system such as WordPress. We show you how to edit text, images and pages." },
@@ -685,7 +697,7 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
     },
     faqs: [
       { q: "How much does logo design cost in Coimbatore?", a: "It depends on whether you need a logo alone or a full identity with guidelines and templates. The number of design options also affects the price. Khayra gives you a fixed scope and a quote after a free call." },
-      { q: "How do I choose a branding agency?", a: "Look for work in which each client looks different from the next. Ask how they research your market, how many options and revisions you get, and whether you will own the final files." },
+      { q: "How do I choose a branding agency?", a: "Ask how they research your market, how many options and revisions you get, and whether you will own the final files." },
       { q: "What is the difference between a logo and a brand identity?", a: "A logo is one mark. A brand identity also covers colours, lettering, image style and tone of voice, plus rules for using them together." },
       { q: "Can you refresh our existing logo?", a: "Yes. If customers already recognize it, a careful refresh is often better than starting over. We look at what to keep first." },
       { q: "What files will I receive?", a: "Final logo files for print and screen, in colour and single-colour versions. If guidelines are part of your project, you receive those as a document too." },
@@ -704,3 +716,5 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
     },
   },
 };
+
+export const allPages: Record<AnySlug, ServicePageContent> = { ...servicePages, ...saasPages };

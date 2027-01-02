@@ -16,7 +16,7 @@ const content: Record<Kind, { title: string; text: string; blocks: string[]; why
 };
 
 export default function SitePreview() {
-  const [name, setName] = useState("Kovai Kitchens");
+  const [name, setName] = useState("Your Business");
   const [kind, setKind] = useState<Kind>("business");
   const [device, setDevice] = useState<"desktop" | "phone">("desktop");
   const [action, setAction] = useState<(typeof actions)[number][0]>("Call us");

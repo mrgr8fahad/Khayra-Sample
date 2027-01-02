@@ -1,8 +1,6 @@
-import type { ServiceSlug } from "./service-pages";
+import type { AnySlug, ServiceSlug } from "./service-pages";
 
 // All homepage copy lives here so it can be edited without touching layout.
-// NOTE: client names come from the design concept and are placeholders.
-// Replace them with approved client names or logos before launch.
 
 export const site = {
   name: "Khayra",
@@ -11,8 +9,46 @@ export const site = {
   copyrightYear: 2026,
 };
 
-/** Each service has its own page under /digital-marketing-services. */
-export const servicePageHref = (slug: string) => `/digital-marketing-services/${slug}`;
+export const saasServices: { slug: AnySlug; icon: string; title: string; text: string }[] = [
+  {
+    slug: "saas-sales-reselling",
+    icon: "/icons/saas/reselling.svg",
+    title: "SaaS Sales & Software Reselling",
+    text: "We take your product to market and close deals.",
+  },
+  {
+    slug: "b2b-lead-generation",
+    icon: "/icons/saas/b2b-leads.svg",
+    title: "B2B Lead Generation",
+    text: "We find and qualify decision-makers.",
+  },
+  {
+    slug: "channel-partner-development",
+    icon: "/icons/saas/partners.svg",
+    title: "SaaS Channel Partner Development",
+    text: "We recruit and support resellers for your product.",
+  },
+  {
+    slug: "saas-digital-marketing",
+    icon: "/icons/saas/marketing.svg",
+    title: "SaaS Digital Marketing",
+    text: "We generate demos, trials and sign-ups.",
+  },
+  {
+    slug: "implementation-onboarding",
+    icon: "/icons/saas/onboarding.svg",
+    title: "Software Implementation & Customer Onboarding",
+    text: "We get new customers set up and using the product.",
+  },
+];
+
+/** Page address for any marketing or SaaS service. */
+export const servicePageHref = (slug: string) =>
+  slug === "saas-partner-services"
+    ? "/saas-partner-services"
+    : saasServices.some((s) => s.slug === slug)
+      ? `/saas-partner-services/${slug}`
+      : `/digital-marketing-services/${slug}`;
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
@@ -65,18 +101,14 @@ export const nav: NavItem[] = [
       href: servicePageHref(s.slug),
     })),
   },
-  { label: "SaaS Partnerships", href: "/#saas" },
-  { label: "How We Work", href: "/#process" },
+  {
+    label: "SaaS Partner Services",
+    href: "/saas-partner-services",
+    children: saasServices.map((s) => ({ label: s.title, href: servicePageHref(s.slug) })),
+  },
+  { label: "About Us", href: "/about" },
   { label: "Industries", href: "/#industries" },
   { label: "Contact", href: "/#contact" },
-];
-
-export const clients = [
-  "Alpharive",
-  "Entrily",
-  "Tender Sniper",
-  "Daivtech",
-  "Thamarai Dry Fruits",
 ];
 
 export const benefits = [
@@ -91,37 +123,6 @@ export const benefits = [
   {
     title: "Both sides of the sale",
     text: "We market services and sell software, so we know what buyers ask before they commit.",
-  },
-];
-
-export const processSteps = [
-  {
-    icon: "/icons/process/discover.svg",
-    title: "Discover",
-    text: "Understand your goals and market.",
-    we: "We look at your website, past campaigns, competitors and the way customers find you now.",
-    you: "A call about your goals, and access to any reports or accounts you already have.",
-  },
-  {
-    icon: "/icons/process/strategize.svg",
-    title: "Plan",
-    text: "Agree on channels, budget and targets.",
-    we: "We recommend where to start, what it should cost and how we will both know it is working.",
-    you: "Your budget, your priorities and a yes before any work begins.",
-  },
-  {
-    icon: "/icons/process/execute.svg",
-    title: "Launch",
-    text: "Start the campaigns or sales outreach.",
-    we: "We build the pages, ads, content or outreach, set up tracking and go live.",
-    you: "Photos, product details and quick feedback on what we draft.",
-  },
-  {
-    icon: "/icons/process/optimize.svg",
-    title: "Improve",
-    text: "Review results and scale what works.",
-    we: "We show you what happened, stop what is not working and put more into what is.",
-    you: "Tell us which enquiries turned into customers, so we can find more like them.",
   },
 ];
 
@@ -168,34 +169,6 @@ export const marketingServices = [
   },
 ];
 
-export const saasServices = [
-  {
-    icon: "/icons/saas/reselling.svg",
-    title: "SaaS Sales & Software Reselling",
-    text: "We take your product to market and close deals.",
-  },
-  {
-    icon: "/icons/saas/b2b-leads.svg",
-    title: "B2B Lead Generation",
-    text: "We find and qualify decision-makers.",
-  },
-  {
-    icon: "/icons/saas/partners.svg",
-    title: "SaaS Channel Partner Development",
-    text: "We recruit and support resellers for your product.",
-  },
-  {
-    icon: "/icons/saas/marketing.svg",
-    title: "SaaS Digital Marketing",
-    text: "We generate demos, trials and sign-ups.",
-  },
-  {
-    icon: "/icons/saas/onboarding.svg",
-    title: "Software Implementation & Customer Onboarding",
-    text: "We get new customers set up and using the product.",
-  },
-];
-
 export const homeFaqs = [
   {
     q: "How much does it cost?",
@@ -210,9 +183,10 @@ export const homeFaqs = [
     a: "Healthcare, education, e-commerce, technology and SaaS, real estate and professional services.",
   },
   {
-    q: "How does the SaaS partnership work?",
+    q: "How do your SaaS partner services work?",
     a: "We start by agreeing on the product, target market and commercial terms with you. We can then help with outreach, sales and customer onboarding.",
   },
 ];
 
-export const interests = ["Marketing", "SaaS Partnership", "Both"] as const;
+export const interests = ["Marketing", "SaaS Partner Services", "Both"] as const;
+export type Interest = (typeof interests)[number];

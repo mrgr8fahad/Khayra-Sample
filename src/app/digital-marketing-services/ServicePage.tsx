@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { servicePageHref } from "@/data/content";
+import { Fragment } from "react";
+import { servicePageHref, type Interest } from "@/data/content";
 import { areaServed, pageMeta } from "@/data/digital-marketing-services";
-import { servicePages, servicePagesUpdated, type ServiceSlug } from "@/data/service-pages";
-import { siteUrl } from "@/lib/site-url";
+import { saasPages } from "@/data/saas-pages";
+import { allPages, servicePagesUpdated, type AnySlug } from "@/data/service-pages";
+import { breadcrumbs, faqSchema, organization, siteUrl } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { serviceTools } from "@/components/tools";
+import { EnquiryLink } from "@/components/tools/controls";
 import { ArrowRight, IconBadge } from "@/components/ui";
 import ServiceArt from "./ServiceArt";
 import shared from "./page.module.css";
 import styles from "./ServicePage.module.css";
 
-export function serviceMetadata(slug: ServiceSlug): Metadata {
-  const { metaTitle: title, metaDescription: description } = servicePages[slug];
+const SAAS_HUB = "saas-partner-services";
+
+/** Breadcrumb trail above a page: Home, then the section it belongs to. */
+function parents(slug: AnySlug): [name: string, href: string][] {
+  if (slug === SAAS_HUB) return [["Home", "/"]];
+  return slug in saasPages
+    ? [["Home", "/"], [saasPages[SAAS_HUB].name, servicePageHref(SAAS_HUB)]]
+    : [["Home", "/"], ["Digital Marketing Services", pageMeta.path]];
+}
+
+export function serviceMetadata(slug: AnySlug): Metadata {
+  const { metaTitle: title, metaDescription: description } = allPages[slug];
   const url = servicePageHref(slug);
-  const images = [`${pageMeta.path}/opengraph-image.jpg`];
+  const images = [`${slug in saasPages ? servicePageHref(SAAS_HUB) : pageMeta.path}/opengraph-image.jpg`];
   return {
     title,
     description,
@@ -23,84 +37,97 @@ export function serviceMetadata(slug: ServiceSlug): Metadata {
   };
 }
 
-function structuredData(slug: ServiceSlug) {
-  const s = servicePages[slug];
+function graph(slug: AnySlug) {
+  const s = allPages[slug];
   const url = `${siteUrl}${servicePageHref(slug)}`;
-  const crumb = (position: number, name: string, item: string) => ({ "@type": "ListItem", position, name, item });
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": url,
-        url,
-        name: s.metaTitle,
-        description: s.metaDescription,
-        inLanguage: "en-IN",
-        dateModified: servicePagesUpdated.iso,
-        mainEntity: { "@id": `${url}#service` },
-      },
-      {
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: `${s.name} in ${areaServed.city}`,
-        serviceType: s.name,
-        description: s.metaDescription,
-        url,
-        provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Khayra Technologies", alternateName: "Khayra", url: siteUrl },
-        areaServed: {
-          "@type": "City",
-          name: areaServed.city,
-          containedInPlace: { "@type": "State", name: areaServed.region },
+  const saas = slug in saasPages;
+  return [
+    organization,
+    {
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name: s.metaTitle,
+      description: s.metaDescription,
+      inLanguage: "en-IN",
+      dateModified: servicePagesUpdated.iso,
+      mainEntity: { "@id": `${url}#service` },
+    },
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: saas ? s.name : `${s.name} in ${areaServed.city}`,
+      serviceType: s.name,
+      description: s.metaDescription,
+      url,
+      provider: { "@id": organization["@id"] },
+      areaServed: saas
+        ? { "@type": "Country", name: "India" }
+        : { "@type": "City", name: areaServed.city, containedInPlace: { "@type": "State", name: areaServed.region } },
+      ...(slug === SAAS_HUB && {
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: s.name,
+          itemListElement: s.related.map((r) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: allPages[r.slug].name, description: r.why, url: `${siteUrl}${servicePageHref(r.slug)}` },
+          })),
         },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          crumb(1, "Home", siteUrl),
-          crumb(2, "Digital Marketing Services", `${siteUrl}${pageMeta.path}`),
-          crumb(3, s.name, url),
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}#faq`,
-        mainEntity: s.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  };
+      }),
+    },
+    breadcrumbs([...parents(slug).map(([n, h]): [string, string] => [n, `${siteUrl}${h === "/" ? "" : h}`]), [s.name, url]]),
+    faqSchema(url, s.faqs),
+  ];
 }
 
-export default function ServicePage({ slug }: { slug: ServiceSlug }) {
-  const s = servicePages[slug];
+export default function ServicePage({ slug }: { slug: AnySlug }) {
+  const s = allPages[slug];
+  const isHub = slug === SAAS_HUB;
+  const interest: Interest = slug in saasPages ? "SaaS Partner Services" : "Marketing";
   const { Tool, ...tool } = serviceTools[slug];
+  const related = (
+    <section className={`${shared.section} ${shared.tinted}`}>
+      <div className="container">
+        <h2 className="section-title">{isHub ? "Our SaaS partner services" : "Works well with"}</h2>
+        <ul className={styles.related}>
+          {s.related.map((r) => (
+            <li key={r.slug}>
+              <Link href={servicePageHref(r.slug)} className={shared.serviceCard}>
+                <IconBadge src={allPages[r.slug].icon} size={46} />
+                <div>
+                  <h3>{allPages[r.slug].name}</h3>
+                  <p>{r.why}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(slug)).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd graph={graph(slug)} />
 
       <section className={shared.hero}>
         <div className={`container ${shared.heroGrid}`}>
           <div>
             <nav aria-label="Breadcrumb" className={`${shared.crumbs} ${styles.crumbs}`}>
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <Link href={pageMeta.path}>Digital Marketing Services</Link>
-              <span aria-hidden="true">/</span>
+              {parents(slug).map(([name, href]) => (
+                <Fragment key={href}>
+                  <Link href={href}>{name}</Link>
+                  <span aria-hidden="true">/</span>
+                </Fragment>
+              ))}
               <span aria-current="page">{s.name}</span>
             </nav>
             <h1 className={shared.heroTitle}>{s.title}</h1>
             <p className={styles.lead}>{s.lead}</p>
             <div className={shared.actions}>
-              <Link href="/#contact" data-interest="Marketing" className="btn btn-primary">
+              <EnquiryLink interest={interest} className="btn btn-primary">
                 {s.cta.button} <ArrowRight />
-              </Link>
+              </EnquiryLink>
               <Link href="#try" className="btn btn-outline">
                 {tool.link}
               </Link>
@@ -134,7 +161,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         </div>
       </section>
 
-      <section id="try" className={`${shared.section} ${styles.tool}`}>
+      {isHub && related}
+
+      <section id="try" className={`${shared.section} ${isHub ? "" : styles.tool}`}>
         <div className="container">
           <h2 className="section-title">{tool.title}</h2>
           <p className={styles.toolIntro}>{tool.intro}</p>
@@ -265,9 +294,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             <h2 className="section-title">Common questions</h2>
             <p className={shared.faqAside}>
               Can&rsquo;t find your answer?{" "}
-              <Link href="/#contact" data-interest="Marketing" className={shared.inlineLink}>
+              <EnquiryLink interest={interest} className={shared.inlineLink}>
                 Talk to our team
-              </Link>
+              </EnquiryLink>
               .
             </p>
           </div>
@@ -287,24 +316,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         </div>
       </section>
 
-      <section className={`${shared.section} ${shared.tinted}`}>
-        <div className="container">
-          <h2 className="section-title">Works well with</h2>
-          <ul className={styles.related}>
-            {s.related.map((r) => (
-              <li key={r.slug}>
-                <Link href={servicePageHref(r.slug)} className={shared.serviceCard}>
-                  <IconBadge src={servicePages[r.slug].icon} size={46} />
-                  <div>
-                    <h3>{servicePages[r.slug].name}</h3>
-                    <p>{r.why}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {!isHub && related}
 
       <section className={shared.ctaWrap} aria-labelledby="final-cta">
         <div className="container">
@@ -314,9 +326,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               <p>{s.cta.text}</p>
             </div>
             <div className={shared.ctaButtons}>
-              <Link href="/#contact" data-interest="Marketing" className="btn btn-light">
+              <EnquiryLink interest={interest} className="btn btn-light">
                 {s.cta.button} <ArrowRight />
-              </Link>
+              </EnquiryLink>
             </div>
           </div>
         </div>

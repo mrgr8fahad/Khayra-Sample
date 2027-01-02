@@ -116,6 +116,32 @@
   border-top: 2px solid var(--khayra-purple-light);
 }
 
+.local.beliefs {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.lines a:hover {
+  color: var(--khayra-purple);
+}
+
+.lines li a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
 .local h3 {
   font-size: 1.1rem;
 }
@@ -246,12 +272,16 @@
 
 .related {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 1.1rem;
   margin-top: 2rem;
 }
 
 @media (max-width: 1080px) {
+  .local.beliefs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .groups,
   .steps {
     grid-template-columns: repeat(2, 1fr);
@@ -275,9 +305,9 @@
 }
 
 @media (max-width: 640px) {
+  .local.beliefs,
   .groups,
-  .steps,
-  .related {
+  .steps {
     grid-template-columns: 1fr;
   }
 

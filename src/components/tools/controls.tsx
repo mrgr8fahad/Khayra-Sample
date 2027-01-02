@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { saveEnquiryNote } from "@/lib/enquiry-note";
+import type { Interest } from "@/data/content";
+import { saveEnquiry } from "@/lib/enquiry-note";
 import { ArrowRight } from "../ui";
 import styles from "./tools.module.css";
 
@@ -54,10 +55,33 @@ export function TextField({
 }
 
 /** Opens the enquiry form with the visitor's result already in the message. */
-export function NoteLink({ note, children }: { note: string; children: React.ReactNode }) {
+export function NoteLink({ note, interest = "Marketing", children }: { note: string; interest?: Interest; children: React.ReactNode }) {
   return (
-    <Link href="/#contact" data-interest="Marketing" className="btn btn-primary" onClick={() => saveEnquiryNote(note)}>
+    <Link href="/#contact" className="btn btn-primary" onClick={() => saveEnquiry({ note, interest })}>
       {children} <ArrowRight />
     </Link>
+  );
+}
+
+/** Link to the enquiry form that preselects what the visitor is interested in. */
+export function EnquiryLink({ interest, className, children }: { interest: Interest; className?: string; children: React.ReactNode }) {
+  return (
+    <Link href="/#contact" className={className} onClick={() => saveEnquiry({ interest })}>
+      {children}
+    </Link>
+  );
+}
+
+export const num = (v: number, digits = 0) => v.toLocaleString("en-IN", { maximumFractionDigits: digits });
+export const inr = (v: number) => `₹${num(v)}`;
+
+export function Slider({ label, value, show, min, max, step, onChange }: { label: string; value: number; show: string; min: number; max: number; step: number; onChange: (v: number) => void }) {
+  const id = useId();
+  return (
+    <div className={styles.slider}>
+      <label htmlFor={id}>{label}</label>
+      <output htmlFor={id}>{show}</output>
+      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={show} style={{ "--fill": `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
+    </div>
   );
 }

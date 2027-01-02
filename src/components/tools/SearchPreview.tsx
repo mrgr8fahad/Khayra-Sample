@@ -7,7 +7,7 @@ import styles from "./tools.module.css";
 const cap = (s: string) => s.replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 
 export default function SearchPreview() {
-  const [name, setName] = useState("Sunrise Dental");
+  const [name, setName] = useState("Your Clinic");
   const [service, setService] = useState("dental clinic");
   const [area, setArea] = useState("RS Puram");
   const [picked, setPicked] = useState(0);
@@ -19,7 +19,7 @@ export default function SearchPreview() {
     { search: `${s} in ${a}`, title: `${cap(s)} in ${a} | ${n}`, text: `${n} is a ${s} in ${a}. See services, timings and directions, or call to book.` },
     { search: `${s} near me`, title: `${cap(s)} Near You in ${a} | ${n}`, text: `Looking for a ${s} nearby? Find ${n} in ${a}, with a map, parking details and opening hours.` },
     { search: `${s} price`, title: `${cap(s)} Prices in ${a} | ${n}`, text: `What you can expect to pay, what is included and how to get an exact quote from ${n}.` },
-    { search: `best ${s} in ${a}`, title: `How to Choose a ${cap(s)} in ${a} | ${n}`, text: `Questions to ask, what to check in reviews, and how ${n} works with first-time customers.` },
+    { search: `best ${s} in ${a}`, title: `How to Choose a ${cap(s)} in ${a} | ${n}`, text: `Questions to ask, what to look for, and how ${n} works with first-time customers.` },
   ];
   const now = options[picked];
   const long = now.title.length > 60;
