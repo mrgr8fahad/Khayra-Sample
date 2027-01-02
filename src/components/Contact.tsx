@@ -1,8 +1,9 @@
 "use client";
 
 import { sendGTMEvent } from "@next/third-parties/google";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { interests } from "@/data/content";
+import { NOTE_EVENT, takeEnquiryNote } from "@/lib/enquiry-note";
 import styles from "./Contact.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -19,6 +20,24 @@ export default function Contact() {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // A tool result arrives as a draft message. Never overwrite the visitor's own words.
+  const message = useRef<HTMLTextAreaElement>(null);
+  const lastNote = useRef("");
+  useEffect(() => {
+    const apply = () => {
+      const field = message.current;
+      const note = takeEnquiryNote();
+      if (!field || !note) return;
+      const own = field.value.replace(lastNote.current, "").trim();
+      field.value = own ? `${own}\n\n${note}` : note;
+      lastNote.current = note;
+      setInterest(interests[0]);
+    };
+    apply();
+    window.addEventListener(NOTE_EVENT, apply);
+    return () => window.removeEventListener(NOTE_EVENT, apply);
   }, []);
 
   async function onSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
@@ -75,7 +94,7 @@ export default function Contact() {
             </label>
             <label className={styles.full}>
               Message
-              <textarea name="message" rows={4} maxLength={2000} />
+              <textarea ref={message} name="message" rows={5} maxLength={2000} />
             </label>
             {/* Honeypot: people never see this, bots fill it in. */}
             <input name="company_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="visually-hidden" />

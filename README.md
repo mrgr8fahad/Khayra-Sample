@@ -31,12 +31,14 @@ src/
     SaasPartner       5 SaaS channel partner services
     WhyUs             3 benefits
     Process           4-step process
+    tools/              Interactive tools: service finder, plus one per service page
     Industries        6 industry tiles
     Faq               Homepage questions
     Contact           Enquiry form (posts to app/api/enquiry)
     Footer
     ui.tsx            Logo, ArrowRight, IconBadge
-  data/content.ts     ALL page copy (edit text here, not in components)
+  data/content.ts     Homepage copy (edit text here, not in components)
+  data/service-pages.ts  Copy for the six pages at /digital-marketing-services/<slug>
 public/
   icons/ logo/ images/   From the asset pack
 ```

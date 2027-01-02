@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/data/content";
+import { servicePageHref, site } from "@/data/content";
+import { servicePages } from "@/data/service-pages";
 import { siteUrl } from "@/lib/site-url";
 import {
   areaServed,
@@ -21,6 +22,8 @@ import {
   whyUs,
 } from "@/data/digital-marketing-services";
 import { ArrowRight, IconBadge } from "@/components/ui";
+import ServiceFinder from "@/components/tools/ServiceFinder";
+import ServiceGrid from "./ServiceGrid";
 import RichText from "./RichText";
 import styles from "./page.module.css";
 
@@ -37,6 +40,8 @@ export const metadata: Metadata = {
 };
 
 const pageUrl = `${siteUrl}${pageMeta.path}`;
+// Services without their own page yet fall back to the enquiry form.
+const detailHref = (id: string) => (id in servicePages ? servicePageHref(id) : site.ctaHref);
 const orgId = `${siteUrl}/#organization`;
 
 // One JSON-LD graph: Organization, Service (with aggregateRating) and FAQPage.
@@ -87,7 +92,7 @@ const structuredData = {
             "@type": "Service",
             name: s.heading,
             description: s.tagline,
-            url: `${pageUrl}#${s.id}`,
+            url: s.id in servicePages ? `${siteUrl}${servicePageHref(s.id)}` : `${pageUrl}#${s.id}`,
             provider: { "@id": orgId },
           },
         })),
@@ -226,24 +231,11 @@ export default function DigitalMarketingServicesPage() {
               attract, engage, and convert their target audiences.
             </p>
           </div>
-          <ul className={styles.serviceGrid}>
-            {services.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className={styles.serviceCard}>
-                  <IconBadge src={s.icon} size={46} />
-                  <div>
-                    <h3>{s.name}</h3>
-                    <p>{s.summary}</p>
-                    <span className={styles.more}>
-                      Learn more <ArrowRight />
-                    </span>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ServiceGrid />
         </div>
       </section>
+
+      <ServiceFinder />
 
       {/* 3b. Service details */}
       <div className={styles.details}>
@@ -272,7 +264,7 @@ export default function DigitalMarketingServicesPage() {
                     ))}
                   </div>
                 )}
-                <Link href={site.ctaHref} className={`btn btn-outline ${styles.detailCta}`}>
+                <Link href={detailHref(s.id)} className={`btn btn-outline ${styles.detailCta}`}>
                   {s.cta} <ArrowRight />
                 </Link>
               </div>

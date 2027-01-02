@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
 import Paths from "@/components/Paths";
+import ServiceFinder from "@/components/tools/ServiceFinder";
 import Services from "@/components/Services";
 import SaasPartner from "@/components/SaasPartner";
 import WhyUs from "@/components/WhyUs";
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <TrustBar />
       <Paths />
+      <ServiceFinder />
       <Services />
       <SaasPartner />
       <WhyUs />

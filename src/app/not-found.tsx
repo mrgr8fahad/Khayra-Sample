@@ -23,25 +23,25 @@ const popular = [
     text: "Everything we offer, in one place.",
   },
   {
-    href: "/digital-marketing-services#seo",
+    href: "/digital-marketing-services/seo",
     icon: "/icons/dm/services/seo.svg",
     title: "SEO Services",
     text: "Get found by customers searching for you.",
   },
   {
-    href: "/digital-marketing-services#sem",
+    href: "/digital-marketing-services/sem",
     icon: "/icons/dm/services/sem-google-ads.svg",
     title: "Google Ads",
     text: "Reach high-intent customers with search ads.",
   },
   {
-    href: "/digital-marketing-services#social-media-marketing",
+    href: "/digital-marketing-services/social-media-marketing",
     icon: "/icons/dm/services/social-media.svg",
     title: "Social Media Marketing",
     text: "Build awareness and engagement on social.",
   },
   {
-    href: "/digital-marketing-services#performance-marketing",
+    href: "/digital-marketing-services/performance-marketing",
     icon: "/icons/dm/process/measure.svg",
     title: "Performance Marketing",
     text: "ROI-focused campaigns on Google and Meta.",
@@ -53,7 +53,7 @@ const popular = [
     text: "Content that informs and builds trust.",
   },
   {
-    href: "/digital-marketing-services#website-development",
+    href: "/digital-marketing-services/website-development",
     icon: "/icons/dm/services/website-development.svg",
     title: "Website Development",
     text: "Fast, conversion-focused websites.",

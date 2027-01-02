@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, services, site } from "@/data/content";
+import { nav, servicePageHref, services, site } from "@/data/content";
 import { Logo } from "./ui";
 import styles from "./Footer.module.css";
 
@@ -21,7 +21,7 @@ export default function Footer() {
           <ul>
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/digital-marketing-services#${s.slug}`}>{s.title.replace(/ \(.*\)$/, "")}</Link>
+                <Link href={servicePageHref(s.slug)}>{s.title.replace(/ \(.*\)$/, "")}</Link>
               </li>
             ))}
           </ul>

@@ -1,3 +1,5 @@
+import type { ServiceSlug } from "./service-pages";
+
 // All homepage copy lives here so it can be edited without touching layout.
 // NOTE: client names come from the design concept and are placeholders.
 // Replace them with approved client names or logos before launch.
@@ -8,6 +10,9 @@ export const site = {
   ctaHref: "/#contact",
   copyrightYear: 2026,
 };
+
+/** Each service has its own page under /digital-marketing-services. */
+export const servicePageHref = (slug: string) => `/digital-marketing-services/${slug}`;
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
@@ -57,7 +62,7 @@ export const nav: NavItem[] = [
     href: "/digital-marketing-services",
     children: services.map((s) => ({
       label: s.title.replace(/ \(.*\)$/, ""),
-      href: `/digital-marketing-services#${s.slug}`,
+      href: servicePageHref(s.slug),
     })),
   },
   { label: "SaaS Partnerships", href: "/#saas" },
@@ -94,50 +99,58 @@ export const processSteps = [
     icon: "/icons/process/discover.svg",
     title: "Discover",
     text: "Understand your goals and market.",
+    we: "We look at your website, past campaigns, competitors and the way customers find you now.",
+    you: "A call about your goals, and access to any reports or accounts you already have.",
   },
   {
     icon: "/icons/process/strategize.svg",
     title: "Plan",
     text: "Agree on channels, budget and targets.",
+    we: "We recommend where to start, what it should cost and how we will both know it is working.",
+    you: "Your budget, your priorities and a yes before any work begins.",
   },
   {
     icon: "/icons/process/execute.svg",
     title: "Launch",
     text: "Start the campaigns or sales outreach.",
+    we: "We build the pages, ads, content or outreach, set up tracking and go live.",
+    you: "Photos, product details and quick feedback on what we draft.",
   },
   {
     icon: "/icons/process/optimize.svg",
     title: "Improve",
     text: "Review results and scale what works.",
+    we: "We show you what happened, stop what is not working and put more into what is.",
+    you: "Tell us which enquiries turned into customers, so we can find more like them.",
   },
 ];
 
-export const industries = [
-  { icon: "/icons/industries/healthcare.svg", label: "Healthcare" },
-  { icon: "/icons/industries/education.svg", label: "Education" },
-  { icon: "/icons/industries/ecommerce.svg", label: "E-Commerce" },
-  { icon: "/icons/industries/technology.svg", label: "Technology & SaaS" },
-  { icon: "/icons/industries/real-estate.svg", label: "Real Estate" },
-  { icon: "/icons/industries/professional-services.svg", label: "Professional Services" },
+export const industries: { icon: string; label: string; text: string; start: ServiceSlug[] }[] = [
+  { icon: "/icons/industries/healthcare.svg", label: "Healthcare", text: "Patients look for a clinic nearby, check reviews and timings, then call. Being easy to find and easy to trust matters most.", start: ["seo", "website-development"] },
+  { icon: "/icons/industries/education.svg", label: "Education", text: "Parents and students compare courses, fees and results, mostly around admission season. Timing matters as much as budget.", start: ["sem", "social-media-marketing"] },
+  { icon: "/icons/industries/ecommerce.svg", label: "E-Commerce", text: "Shoppers decide on photos, price and delivery. Small gains at checkout can matter more than extra visitors.", start: ["performance-marketing", "social-media-marketing"] },
+  { icon: "/icons/industries/technology.svg", label: "Technology & SaaS", text: "Buyers research quietly and involve several people. Clear pages and useful answers get you on the shortlist.", start: ["seo", "performance-marketing"] },
+  { icon: "/icons/industries/real-estate.svg", label: "Real Estate", text: "Buyers enquire about many projects at once. Fast follow-up and honest project pages separate serious leads from the rest.", start: ["performance-marketing", "website-development"] },
+  { icon: "/icons/industries/professional-services.svg", label: "Professional Services", text: "Clients choose people they believe know the subject. Show your expertise before you ask for the call.", start: ["seo", "branding"] },
 ];
 
 // Homepage "Digital marketing" cards.
 export const marketingServices = [
   {
     icon: "/icons/services/performance.svg",
-    href: "/digital-marketing-services#performance-marketing",
+    href: servicePageHref("performance-marketing"),
     title: "Performance Marketing",
     text: "Paid campaigns on Google and Meta, managed around your cost per lead.",
   },
   {
     icon: "/icons/services/seo.svg",
-    href: "/digital-marketing-services#seo",
+    href: servicePageHref("seo"),
     title: "Search Engine Optimization (SEO)",
     text: "Get found when customers search for what you sell.",
   },
   {
     icon: "/icons/services/social-media.svg",
-    href: "/digital-marketing-services#social-media-marketing",
+    href: servicePageHref("social-media-marketing"),
     title: "Social Media Marketing",
     text: "Content and campaigns that keep your brand visible.",
   },
@@ -149,7 +162,7 @@ export const marketingServices = [
   },
   {
     icon: "/icons/services/web-development.svg",
-    href: "/digital-marketing-services#website-development",
+    href: servicePageHref("website-development"),
     title: "Website & Landing Page Development",
     text: "Fast, mobile-friendly pages built to convert.",
   },
